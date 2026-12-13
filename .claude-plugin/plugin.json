@@ -1,0 +1,10 @@
+{
+  "name": "hi-awesome-skill",
+  "version": "0.1.0",
+  "description": "Reusable Agent Skills collection for Claude Code and Agent Skills compatible tools.",
+  "author": {
+    "name": "xhisashix"
+  },
+  "repository": "https://github.com/xhisashix/hi_awesome_skill",
+  "license": "MIT"
+}
