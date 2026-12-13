@@ -12,10 +12,16 @@ hi_awesome_skill/
 │   ├── marketplace.json        # Claude Code マーケットプレイス定義
 │   └── plugin.json             # Claude Code プラグイン定義（./skills/ を自動検出）
 ├── skills/
-│   └── sample-skill/           # スキル作成用サンプル（不要になったら削除可）
-│       ├── SKILL.md            # スキル本体（YAMLフロントマター + 手順）
-│       └── references/
-│           └── guide.md        # 補助リファレンス（Progressive Disclosure 例）
+│   ├── create-pr-body/         # PRタイトル・本文の自動生成スキル
+│   │   ├── SKILL.md
+│   │   ├── examples/
+│   │   │   └── sample-pr.md
+│   │   └── resources/
+│   │       └── templates.md
+│   └── dev-workflow/           # 5フェーズ開発ワークフロー＆ドキュメント同期スキル
+│       ├── SKILL.md
+│       └── resources/
+│           └── checklists.md
 ├── scripts/
 │   ├── new-skill.sh            # 新規スキル雛形作成スクリプト
 │   └── validate.sh             # マニフェスト・SKILL.md 構造バリデーション
@@ -23,6 +29,13 @@ hi_awesome_skill/
 ├── LICENSE
 └── README.md
 ```
+
+## 収録スキル一覧
+
+| スキル名 | 概要 |
+| :--- | :--- |
+| `create-pr-body` | Git の差分・コミット履歴・ブランチ名・PRテンプレートを解析し、高品質な PR タイトルと本文を作成する |
+| `dev-workflow` | 要件定義 → 設計（ドキュメント影響特定） → 実装 → テスト・品質ゲート → レビュー＆ドキュメント同期の 5 フェーズ標準開発フローを実行する |
 
 ---
 
@@ -40,23 +53,24 @@ gh skill install xhisashix/hi_awesome_skill
 
 ```bash
 # 現在のリポジトリ（プロジェクト）に導入（--scope project がデフォルト）
-gh skill install xhisashix/hi_awesome_skill sample-skill --scope project
+gh skill install xhisashix/hi_awesome_skill create-pr-body --scope project
+gh skill install xhisashix/hi_awesome_skill dev-workflow --scope project
 
 # 自分の PC 全体に導入（どのリポジトリからでも利用可能）
-gh skill install xhisashix/hi_awesome_skill sample-skill --scope user
+gh skill install xhisashix/hi_awesome_skill create-pr-body --scope user
 ```
 
 ### よく使うオプション・運用コマンド
 
 ```bash
 # 対象エージェントを指定してインストール
-gh skill install xhisashix/hi_awesome_skill sample-skill --agent claude-code
-gh skill install xhisashix/hi_awesome_skill sample-skill --agent github-copilot
-gh skill install xhisashix/hi_awesome_skill sample-skill --agent cursor
+gh skill install xhisashix/hi_awesome_skill create-pr-body --agent claude-code
+gh skill install xhisashix/hi_awesome_skill create-pr-body --agent github-copilot
+gh skill install xhisashix/hi_awesome_skill create-pr-body --agent cursor
 
 # リリースタグ（バージョン）を固定してインストール
-gh skill install xhisashix/hi_awesome_skill sample-skill@v0.1.0
-gh skill install xhisashix/hi_awesome_skill sample-skill --pin v0.1.0
+gh skill install xhisashix/hi_awesome_skill create-pr-body@v0.1.0
+gh skill install xhisashix/hi_awesome_skill dev-workflow --pin v0.1.0
 
 # 導入済みスキルのアップデート
 gh skill update
